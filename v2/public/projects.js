@@ -1,0 +1,38 @@
+const projects = [
+  {
+    id: "janet",
+    name: "Janet’s Dog Grooming",
+    short: "Janet’s",
+    type: "Dog grooming",
+    detail: "Services, reviews and booking enquiries",
+    cover: "dog.webp",
+    href: "https://janetsdoggrooming.vercel.app/",
+  },
+  {
+    id: "pom",
+    name: "Pomelo",
+    short: "Pomelo",
+    type: "Discord bot",
+    detail: "Product overview and community sign-up",
+    cover: "pomelo.webp",
+    href: "https://pom.kdv.one/",
+  },
+  {
+    id: "drums",
+    name: "Dundrum School of Drumming",
+    short: "Dundrum",
+    type: "Drum lessons",
+    detail: "Course details, lesson fees and enquiries",
+    cover: "drums.webp",
+    href: "https://dublindrumlessons.vercel.app/",
+  },
+  {
+    id: "parklane",
+    name: "Parklane Motors",
+    short: "Parklane",
+    type: "Motor repairs",
+    detail: "Repair services, workshop gallery and inspection bookings",
+    cover: "flag.svg",
+    href: "https://www.parklanemotors.ie/",
+  },
+];

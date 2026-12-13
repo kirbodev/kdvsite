@@ -1,0 +1,20 @@
+{
+  "name": "kdv-one",
+  "version": "1.0.0",
+  "description": "Independent web design and development studio based in Dublin",
+  "scripts": {
+    "test": "node tests/gallery.cjs && node tests/motion.cjs",
+    "test:production": "node tests/production.cjs",
+    "start": "serve public --listen tcp://127.0.0.1:4173 --no-clipboard",
+    "dev": "npm start"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "cheerio": "^1.2.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "serve": "^14.2.8"
+  },
+  "private": true
+}
