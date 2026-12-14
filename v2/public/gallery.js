@@ -77,7 +77,7 @@ for (const word of document.querySelectorAll(".home h1 > span")) {
     const glyph = document.createElement("i");
     glyph.textContent = char;
     if (char === ".") glyph.className = "dot";
-    glyph.style.setProperty("--delay", order++ * 0.045 + "s");
+    glyph.style.setProperty("--delay", order++ * 0.055 + "s");
     return glyph;
   });
   word.replaceChildren(...letters);
@@ -178,6 +178,7 @@ const sections = {
 };
 function render() {
   const id = location.hash.slice(1);
+  if (id && id !== "home") finishOpening();
   const oldView = main.dataset.view;
   const focused = document.activeElement;
   const leavingSection = sections[oldView].contains(focused);
@@ -412,4 +413,30 @@ async function copyEmail(event) {
 }
 $("#copy").addEventListener("click", copyEmail);
 $(".copy-address").addEventListener("click", copyEmail);
+
+// Use the real globe so its rotation continues as it settles into the layout.
+function finishOpening() {
+  document.documentElement.classList.remove("opening", "revealing");
+  window.removeEventListener("keydown", finishOpening);
+  window.removeEventListener("pointerdown", finishOpening);
+  reduceMotion.removeEventListener("change", finishOpening);
+}
 render();
+const root = document.documentElement;
+if (root.classList.contains("opening")) {
+  const icon = $("#globe");
+  const bounds = icon.getBoundingClientRect();
+  const dx = innerWidth * 0.44 - bounds.left - bounds.width / 2;
+  const dy = innerHeight * 0.49 - bounds.top - bounds.height / 2;
+  icon.style.setProperty("--start-x", dx + "px");
+  icon.style.setProperty("--start-y", dy + "px");
+  root.classList.add("revealing");
+  window.addEventListener("keydown", finishOpening);
+  window.addEventListener("pointerdown", finishOpening);
+  reduceMotion.addEventListener("change", finishOpening);
+  $(".home h1 > span:last-child i:last-child").addEventListener(
+    "animationend",
+    finishOpening,
+    { once: true },
+  );
+}

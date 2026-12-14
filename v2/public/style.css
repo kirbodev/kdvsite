@@ -934,7 +934,9 @@ footer {
 #next:hover {
   transform: translateX(3px);
 }
-.intro p,
+.intro p {
+  animation: focus-copy 0.84s var(--ease) backwards;
+}
 .panel .text > * {
   animation: appear 0.68s var(--ease) backwards;
 }
@@ -1030,11 +1032,102 @@ nav a::after,
 .dragging * {
   cursor: grabbing !important;
 }
+/* The dark field lifts behind the globe, leaving the page layout stationary. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening body {
+    isolation: isolate;
+  }
+  .opening body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .opening:not(.revealing) main {
+    visibility: hidden;
+  }
+  .opening:not(.revealing) main * {
+    animation: none;
+  }
+  .revealing body::before {
+    animation: lift 0.8s 0.5s cubic-bezier(0.84, 0, 0.16, 1) forwards;
+  }
+  .revealing #globe {
+    animation: settle 1.45s cubic-bezier(0.76, 0, 0.16, 1) both;
+  }
+  .revealing header {
+    animation: header-in 0.48s 1.08s var(--ease) backwards;
+  }
+  .revealing .intro p {
+    animation-delay: 1.22s;
+  }
+  .revealing .sculpture {
+    animation-delay: 0.94s;
+  }
+  .revealing .home h1 > span {
+    clip-path: inset(-0.1em -0.1em -0.015em);
+  }
+  .revealing .home h1 i {
+    --rise: 110%;
+    animation: rise 1.08s cubic-bezier(0.17, 0.66, 0.23, 1)
+      calc(0.73s + var(--delay)) backwards;
+  }
+  .revealing .rail-title,
+  .revealing footer {
+    animation: appear 0.65s 0.97s var(--ease) backwards;
+  }
+  .revealing .tile {
+    animation-delay: calc(0.99s + var(--delay));
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  /* The compact layout has no globe slot. Let it leave with the wipe. */
+  .opening #globe {
+    display: block;
+    position: fixed;
+    left: 50%;
+    top: 49%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .revealing #globe {
+    animation: compact-globe 1s both;
+  }
+  .revealing .intro p {
+    animation-delay: 1s;
+  }
+}
+@keyframes header-in {
+  from { opacity: 0; }
+}
+@keyframes lift {
+  to { transform: translateY(-100%); }
+}
+@keyframes settle {
+  0%, 40% {
+    translate: var(--start-x) var(--start-y);
+    stroke: var(--paper);
+  }
+  0% { opacity: 0; scale: 0.68; filter: blur(4px); }
+  32% { opacity: 1; scale: 0.86; filter: none; }
+  62% { stroke: var(--paper); }
+  70% { stroke: var(--blue); }
+  100% { translate: 0 0; scale: 1; }
+}
+@keyframes compact-globe {
+  0%, 100% { opacity: 0; filter: blur(4px); stroke: var(--paper); }
+  35%, 70% { opacity: 1; filter: none; stroke: var(--paper); translate: 0 0; }
+  100% { translate: 0 -12vh; }
+}
+@keyframes focus-copy {
+  from { opacity: 0; transform: translateY(0.65em); filter: blur(5px); }
+}
 @keyframes rise {
   from {
-    transform: translateY(0.32em);
-    opacity: 0;
-    filter: blur(4px);
+    transform: translateY(var(--rise, 0.32em));
+    filter: blur(0.025em);
   }
 }
 @keyframes unveil {
@@ -1045,9 +1138,10 @@ nav a::after,
 }
 @keyframes enter {
   from {
-    transform: translateX(32px);
-    opacity: 0;
+    transform: translateX(40%);
+    clip-path: inset(-30% -30% -30% 130%);
   }
+  to { transform: translateX(0); clip-path: inset(-30%); }
 }
 @keyframes appear {
   from {

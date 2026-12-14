@@ -26,7 +26,12 @@ const home =
     await page.waitForFunction(() =>
       [...document.querySelectorAll(".tile img")].every((i) => i.naturalWidth),
     );
-    if (width === 1440) await page.waitForTimeout(1400);
+    if (width === 1440) {
+      await page.waitForSelector("html.revealing", { state: "attached" });
+      await page.waitForSelector("html.opening", { state: "detached" });
+    } else {
+      assert.equal(await page.locator("html.opening").count(), 0);
+    }
     const shot = async (label) =>
       page.screenshot({ path: "test-results/kdv" + width + label + ".png" });
     const view = async (name) => {

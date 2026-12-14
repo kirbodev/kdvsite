@@ -18,9 +18,19 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=kdv4">
+  <script>
+    if ((!location.hash || location.hash === "#home") && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("opening");
+      // Keep the static homepage visible if the gallery script fails to load.
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!document.documentElement.classList.contains("revealing"))
+          document.documentElement.classList.remove("opening");
+      });
+    }
+  </script>
+  <link rel="stylesheet" href="style.css?v=kdv5">
   <script defer src="projects.js?v=kdv4"></script>
-  <script defer src="gallery.js?v=kdv4"></script>
+  <script defer src="gallery.js?v=kdv5"></script>
   <script defer src="sculpture.js?v=kdv4"></script>
   <noscript><style>main {display:none} article {padding:6vw} article h1 {font-size:20vw;letter-spacing:-.05em} article a {display:block;color:var(--blue);padding-block:10px}</style></noscript>
 </head>
